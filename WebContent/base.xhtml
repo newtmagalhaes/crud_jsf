@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<h:title>Título default</h:title>
+</h:head> 
+<body>
+	<h:messages showDetail="true" globalOnly="true"/>
+	<main>
+		<!-- Cadastro Form -->
+		<h:form id="cadastro">
+			<h:panelGrid columns="2">
+				<f:facet name="header">Cadastro de Usuário</f:facet>
+
+				<h:outputLabel value="Username" for="username_field"/>
+				<h:panelGroup>
+					<h:inputText value="#{listUsersBean.username}" required="true" id="username_field" name="username_field"/>
+					<h:message for="username_field"/>
+				</h:panelGroup>
+				
+				<h:outputLabel value="Nome" for="name_field"/>
+				<h:panelGroup>
+					<h:inputText value="#{listUsersBean.name}" required="true" id="name_field" name="name_field"/>
+					<h:message for="name_field"/>
+				</h:panelGroup>
+				
+				<h:outputLabel value="Aniversário" for="birthday"/>
+				<h:panelGroup>
+					<h:inputText value="#{listUsersBean.birthday}" required="true" id="birthday" name="birthday" converter="javax.faces.DateTime"/>
+					<h:message for="birthday"/>
+				</h:panelGroup>
+
+				<f:facet name="footer">
+					<h:commandButton value="Criar" action="#{listUsersBean.postUser}"/>
+				</f:facet>
+			</h:panelGrid>
+		</h:form>
+
+		<br />
+
+		<h:form>
+			<h:panelGrid columns="3">
+			<f:facet name="header">Usuários cadastrados</f:facet>
+			<h:panelGroup >
+				<h:outputFormat value="ID" />
+				<h:inputText value="id" size="3"/>
+			</h:panelGroup>
+			
+			<h:panelGroup >
+				<h:outputFormat value="usuário" />
+				<h:inputText value="username" size="50"/>
+			</h:panelGroup>
+			
+			<h:panelGroup >
+				<h:outputFormat value="aniversário" />
+				<h:inputText value="birthday" size="30"/>
+			</h:panelGroup>
+			
+			<ui:repeat var="usr" value="#{listUsersBean.getUsers()}">
+				<h:outputLabel value="#{usr.id}" />
+				<h:outputLabel value="#{usr.username}" />
+				<h:outputLabel value="#{usr.birthday}" />
+			</ui:repeat>
+			</h:panelGrid>
+		</h:form>
+	</main>
+</body> 
+</html>
